@@ -1,0 +1,131 @@
+import { useState } from 'react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { House, Menu, RotateCcw, X } from 'lucide-react'
+import { useApp } from '../state/context'
+
+const desktopLenker = [
+  { til: '/', tekst: 'Alle boliger' },
+  { til: '/favoritter', tekst: 'Favoritter' },
+  { til: '/sammenlign', tekst: 'Sammenlign' },
+]
+
+const menyLenker = [
+  { til: '/', tekst: 'Alle boliger' },
+  { til: '/viktig', tekst: 'Hva er viktig for deg?' },
+  { til: '/passer', tekst: 'Det som passer' },
+  { til: '/modell', tekst: 'Modellen' },
+  { til: '/favoritter', tekst: 'Favoritter' },
+  { til: '/sammenlign', tekst: 'Sammenlign' },
+  { til: '/meld-interesse', tekst: 'Meld interesse' },
+]
+
+function Teller({ n }: { n: number }) {
+  if (n === 0) return null
+  return (
+    <span className="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-surface">
+      {n}
+    </span>
+  )
+}
+
+export function Header() {
+  const [apen, setApen] = useState(false)
+  const { valgte, reset, visToast } = useApp()
+  const navigate = useNavigate()
+
+  const startPaNytt = () => {
+    reset()
+    setApen(false)
+    navigate('/')
+    visToast('Alt er nullstilt')
+  }
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
+        <Link to="/" className="flex min-h-11 items-center gap-2 text-lg font-extrabold text-ink">
+          <House size={24} className="text-primary" aria-hidden />
+          Boligvelgeren
+        </Link>
+
+        <div className="flex items-center gap-1">
+          <nav aria-label="Hovedmeny" className="hidden items-center gap-1 md:flex">
+            {desktopLenker.map((l) => (
+              <NavLink
+                key={l.til}
+                to={l.til}
+                end
+                className={({ isActive }) =>
+                  `inline-flex min-h-11 items-center rounded-xl px-3 font-semibold transition-colors hover:bg-sand ${
+                    isActive ? 'text-primary underline decoration-2 underline-offset-8' : 'text-ink'
+                  }`
+                }
+              >
+                {l.tekst}
+                {l.til === '/favoritter' && <Teller n={valgte.length} />}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="relative">
+            <button
+              type="button"
+              aria-expanded={apen}
+              aria-label={apen ? 'Lukk meny' : 'Åpne meny'}
+              onClick={() => setApen((a) => !a)}
+              className="relative flex size-11 items-center justify-center rounded-xl text-ink hover:bg-sand"
+            >
+              {apen ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
+              {!apen && valgte.length > 0 && (
+                <span className="absolute top-1 right-1 size-2.5 rounded-full bg-accent md:hidden" aria-hidden />
+              )}
+            </button>
+
+            {apen && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Lukk meny"
+                  tabIndex={-1}
+                  className="fixed inset-0 top-16 cursor-default bg-ink/20"
+                  onClick={() => setApen(false)}
+                />
+                <div className="animate-fade-in absolute right-0 top-13 w-72 overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-lg">
+                  <ul>
+                    {menyLenker.map((l) => (
+                      <li key={l.til}>
+                        <NavLink
+                          to={l.til}
+                          end
+                          onClick={() => setApen(false)}
+                          className={({ isActive }) =>
+                            `flex min-h-12 items-center rounded-xl px-3 font-semibold hover:bg-sand ${
+                              isActive ? 'bg-sand text-primary' : 'text-ink'
+                            }`
+                          }
+                        >
+                          {l.tekst}
+                          {l.til === '/favoritter' && <Teller n={valgte.length} />}
+                        </NavLink>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-2 border-t border-line pt-2">
+                    <button
+                      type="button"
+                      onClick={startPaNytt}
+                      className="flex min-h-12 w-full items-center gap-2 rounded-xl px-3 font-semibold text-muted hover:bg-sand"
+                    >
+                      <RotateCcw size={18} aria-hidden />
+                      Start på nytt
+                    </button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}

@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+/*
+ * Designsystem for Boligvelgeren.
+ * Standardpaletten til Tailwind er slått av, så bare disse fargene finnes.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-bg: #f7f5f0;
+  --color-sand: #ebe8e0;
+  --color-surface: #ffffff;
+  --color-primary: #2b4c35;
+  --color-ink: #1d3421;
+  --color-muted: #5f6b62;
+  --color-line: #dbd8d0;
+  --color-mint: #e0efd2;
+  --color-accent: #8bb966;
+  --color-sky: #e0eff4;
+
+  /* Unntak: feilmeldinger og «solgt» */
+  --color-danger: #a8463c;
+  --color-sold: #c9c7c2;
+
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-bg font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+}
+
+@utility hatch {
+  background-color: #eceae6;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-sold) 0 2px,
+    transparent 2px 8px
+  );
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@utility animate-slide-up {
+  animation: slide-up 220ms ease-out;
+}
+@utility animate-fade-in {
+  animation: fade-in 160ms ease-out;
+}
