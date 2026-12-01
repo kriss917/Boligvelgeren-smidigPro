@@ -1,13 +1,18 @@
 import { createContext, useContext } from 'react'
-import type { KriteriumId } from '../data/boliger'
+import type { KriteriumId, Bygg, Retning } from '../data/boliger'
 
 export type Sortering = 'pris-lav' | 'pris-hoy' | 'storst' | 'etasje'
 
 export interface Filter {
-  /** Valgte romantall; 4 betyr «4+». Tom liste = alle */
   rom: number[]
   prisMaks: number | null
   sorter: Sortering
+  bygg: Bygg[]
+  retning: Retning[]
+  etasjeMin: number | null
+  kvmMin: number | null
+  balkong: boolean
+  utsikt: boolean
 }
 
 export interface Innsending {
@@ -17,6 +22,7 @@ export interface Innsending {
 }
 
 export interface AppState {
+  nullstillFilter: () => void
   kriterier: KriteriumId[]
   toggleKriterium: (id: KriteriumId) => void
 

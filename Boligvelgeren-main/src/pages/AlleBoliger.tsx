@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
-import { ArrowUpDown, ListChecks, Wallet } from 'lucide-react'
-import { ledigeBoliger } from '../data/boliger'
+import { useMemo, useState, type ReactNode } from 'react'
+import { ArrowUpDown, ListChecks, SlidersHorizontal, Wallet } from 'lucide-react'
+import { BYGG, ledigeBoliger, type Retning } from '../data/boliger'
+import { antallFlereFiltre, passerFilter, toggle } from '../lib/filter'
 import { BoligGrid, BoligKort } from '../components/BoligKort'
 import { Button } from '../components/Button'
 import { Chip, FilterChip } from '../components/Chip'
@@ -18,17 +19,31 @@ const SORTERING: { id: Sortering; tekst: string }[] = [
 ]
 const mill = (n: number) => `${n / 1_000_000} mill`
 
+const RETNINGER: { id: Retning; tekst: string }[] = [
+  { id: 'øst', tekst: 'Morgensol (øst)' },
+  { id: 'sør', tekst: 'Sol hele dagen (sør)' },
+  { id: 'vest', tekst: 'Kveldssol (vest)' },
+]
+const ETASJEVALG = [2, 3, 4]
+const KVMVALG = [50, 70, 90]
+
+function FilterGruppe({ tittel, children }: { tittel: string; children: ReactNode }) {
+  return (
+    <fieldset>
+      <legend className="mb-2 font-semibold text-muted">{tittel}</legend>
+      <div className="flex flex-wrap gap-2">{children}</div>
+    </fieldset>
+  )
+}
+
 export function AlleBoliger() {
-  const { filter, setFilter } = useApp()
-  const [panel, setPanel] = useState<'pris' | 'sorter' | null>(null)
+  const { filter, setFilter, nullstillFilter } = useApp()
+  const [panel, setPanel] = useState<'pris' | 'sorter' | 'flere' | null>(null)
 
   const liste = useMemo(() => {
-    const filtrert = ledigeBoliger.filter(
-      (b) =>
-        (filter.rom.length === 0 || filter.rom.includes(Math.min(b.rom, 4))) &&
-        (filter.prisMaks === null || b.pris <= filter.prisMaks),
-    )
+    const filtrert = ledigeBoliger.filter((b) => passerFilter(b, filter))
     const sortert = [...filtrert]
+
     sortert.sort((a, b) => {
       switch (filter.sorter) {
         case 'pris-hoy':
@@ -47,7 +62,9 @@ export function AlleBoliger() {
   const toggleRom = (n: number) =>
     setFilter({ rom: filter.rom.includes(n) ? filter.rom.filter((r) => r !== n) : [...filter.rom, n] })
 
-  const harFilter = filter.rom.length > 0 || filter.prisMaks !== null
+  const antallFlere = antallFlereFiltre(filter)
+  const harFilter = filter.rom.length > 0 || filter.prisMaks !== null || antallFlere > 0
+
   const sorterTekst = SORTERING.find((s) => s.id === filter.sorter)!.tekst
 
   return (
@@ -61,6 +78,7 @@ export function AlleBoliger() {
         </Button>
       </div>
 
+      {/* Filter: chips øverst, og et panel som åpnes under når man trykker på en FilterChip */}
       <section aria-label="Filter" className="mt-8">
         <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1">
           <span className="shrink-0 pr-1 font-semibold text-muted">Rom</span>
@@ -70,6 +88,13 @@ export function AlleBoliger() {
             </Chip>
           ))}
           <span className="mx-1 h-6 w-px shrink-0 bg-line" aria-hidden />
+          <FilterChip
+            label="Flere filtre"
+            verdi={antallFlere > 0 ? String(antallFlere) : undefined}
+            apen={panel === 'flere'}
+            onClick={() => setPanel(panel === 'flere' ? null : 'flere')}
+            icon={<SlidersHorizontal size={16} aria-hidden />}
+          />
           <FilterChip
             label="Pris maks"
             verdi={filter.prisMaks ? mill(filter.prisMaks) : undefined}
@@ -85,6 +110,62 @@ export function AlleBoliger() {
           />
         </div>
 
+        {panel === 'flere' && (
+          <div className="animate-fade-in mt-3 space-y-5 rounded-2xl border border-line bg-surface p-4">
+            <FilterGruppe tittel="Bygg">
+              {BYGG.map((b) => (
+                <Chip key={b} active={filter.bygg.includes(b)} onClick={() => setFilter({ bygg: toggle(filter.bygg, b) })}>
+                  Bygg {b}
+                </Chip>
+              ))}
+            </FilterGruppe>
+
+            <FilterGruppe tittel="Sol">
+              {RETNINGER.map((r) => (
+                <Chip
+                  key={r.id}
+                  active={filter.retning.includes(r.id)}
+                  onClick={() => setFilter({ retning: toggle(filter.retning, r.id) })}
+                >
+                  {r.tekst}
+                </Chip>
+              ))}
+            </FilterGruppe>
+
+            <FilterGruppe tittel="Etasje">
+              <Chip active={filter.etasjeMin === null} onClick={() => setFilter({ etasjeMin: null })}>
+                Alle
+              </Chip>
+              {ETASJEVALG.map((e) => (
+                <Chip key={e} active={filter.etasjeMin === e} onClick={() => setFilter({ etasjeMin: e })}>
+                  {e === 4 ? 'Øverste (4.)' : `${e}. og høyere`}
+                </Chip>
+              ))}
+            </FilterGruppe>
+
+            <FilterGruppe tittel="Størrelse">
+              <Chip active={filter.kvmMin === null} onClick={() => setFilter({ kvmMin: null })}>
+                Alle
+              </Chip>
+              {KVMVALG.map((k) => (
+                <Chip key={k} active={filter.kvmMin === k} onClick={() => setFilter({ kvmMin: k })}>
+                  Minst {k} m²
+                </Chip>
+              ))}
+            </FilterGruppe>
+
+            <FilterGruppe tittel="Må ha">
+              <Chip active={filter.balkong} onClick={() => setFilter({ balkong: !filter.balkong })}>
+                Balkong
+              </Chip>
+              <Chip active={filter.utsikt} onClick={() => setFilter({ utsikt: !filter.utsikt })}>
+                Utsikt
+              </Chip>
+            </FilterGruppe>
+
+            <Button onClick={() => setPanel(null)}>Vis {liste.length} boliger</Button>
+          </div>
+        )}
         {panel === 'pris' && (
           <div className="animate-fade-in mt-3 flex flex-wrap gap-2 rounded-2xl border border-line bg-surface p-3">
             <Chip active={filter.prisMaks === null} onClick={() => { setFilter({ prisMaks: null }); setPanel(null) }}>
@@ -114,7 +195,7 @@ export function AlleBoliger() {
           {harFilter && (
             <button
               type="button"
-              onClick={() => setFilter({ rom: [], prisMaks: null })}
+              onClick={nullstillFilter}
               className="min-h-11 font-semibold text-primary underline underline-offset-4"
             >
               Nullstill filter
@@ -132,7 +213,7 @@ export function AlleBoliger() {
       ) : (
         <div className="rounded-2xl bg-sand p-6 text-center">
           <p className="text-lg font-bold">Ingen boliger med disse filtrene</p>
-          <p className="mt-1 text-muted">Prøv et annet romantall eller en høyere pris.</p>
+          <p className="mt-1 text-muted">Prøv å fjerne noen av filtrene.</p>
         </div>
       )}
 

@@ -4,7 +4,17 @@ import { AppContext, type AppState, type Filter, type Innsending } from './conte
 import { Toast } from '../components/Toast'
 import { RingOssModal } from '../components/RingOssModal'
 
-const STANDARD_FILTER: Filter = { rom: [], prisMaks: null, sorter: 'pris-lav' }
+const STANDARD_FILTER: Filter = {
+  rom: [],
+  prisMaks: null,
+  sorter: 'pris-lav',
+  bygg: [],
+  retning: [],
+  etasjeMin: null,
+  kvmMin: null,
+  balkong: false,
+  utsikt: false,
+}
 
 // Bevisst ingen localStorage: hver testperson skal starte blankt.
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -37,7 +47,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
       filter,
       setFilter: (f) => setFilterState((gammel) => ({ ...gammel, ...f })),
-
+      nullstillFilter: () => setFilterState((gammel) => ({ ...STANDARD_FILTER, sorter: gammel.sorter })),
       innsending,
       sendInteresse: (navn, telefon) => {
         setInnsending({ navn, telefon, ids: valgte })
