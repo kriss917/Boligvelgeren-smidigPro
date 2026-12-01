@@ -19,8 +19,8 @@ export function SammenlignSide() {
           <p className="text-lg font-bold">Velg minst to boliger</p>
           <p className="mt-1 mb-5 text-muted">
             {boliger.length === 1
-              ? `Du har valgt ${boliger[0].id}. Trykk på hjertet på én bolig til.`
-              : 'Trykk på hjertet på boligene du vil sammenligne.'}
+              ? `Du har valgt ${boliger[0].id}. Velg én bolig til.`
+              : 'Huk av boksen på boligene du vil sammenligne.'}
           </p>
           <Button to="/">Se alle boliger</Button>
         </div>

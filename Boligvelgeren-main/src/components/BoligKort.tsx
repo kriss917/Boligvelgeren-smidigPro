@@ -6,7 +6,7 @@ import { useApp } from '../state/context'
 import { BuildingIcon } from './BuildingIcon'
 import { Button } from './Button'
 import { Tag } from './Chip'
-import { HjerteKnapp } from './HjerteKnapp'
+import { VelgKnapp } from './VelgKnapp'
 import { StatusDot } from './StatusDot'
 
 interface Props {
@@ -32,7 +32,7 @@ export function BoligKort({ bolig, visMangler = false, handling }: Props) {
             </Tag>
           </span>
         )}
-        <HjerteKnapp id={bolig.id} className="absolute right-3 top-3" />
+        <VelgKnapp id={bolig.id} className="absolute right-3 top-3" />
       </div>
       <div className="flex flex-1 flex-col gap-1 p-4">
         <div className="flex items-center justify-between gap-2">

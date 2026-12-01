@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { AppProvider } from './state/AppProvider'
 import { AlleBoliger } from './pages/AlleBoliger'
@@ -9,7 +9,7 @@ import { Bolig } from './pages/Bolig'
 import { MeldInteresse } from './pages/MeldInteresse'
 import { Takk } from './pages/Takk'
 import { SammenlignSide } from './pages/SammenlignSide'
-import { Favoritter } from './pages/Favoritter'
+import { Valgte } from './pages/Valgte'
 import { IkkeFunnet } from './pages/IkkeFunnet'
 
 export default function App() {
@@ -26,7 +26,8 @@ export default function App() {
             <Route path="meld-interesse" element={<MeldInteresse />} />
             <Route path="takk" element={<Takk />} />
             <Route path="sammenlign" element={<SammenlignSide />} />
-            <Route path="favoritter" element={<Favoritter />} />
+            <Route path="valgte" element={<Valgte />} />
+            <Route path="favoritter" element={<Navigate to="/valgte" replace />} />
             <Route path="*" element={<IkkeFunnet />} />
           </Route>
         </Routes>
