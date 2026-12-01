@@ -3,9 +3,10 @@ import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { House, Menu, RotateCcw, X } from 'lucide-react'
 import { useApp } from '../state/context'
 
+// Det som ligger i headern, altså ikke i hamburgermenyen.
 const desktopLenker = [
   { til: '/', tekst: 'Alle boliger' },
-  { til: '/favoritter', tekst: 'Favoritter' },
+  { til: '/valgte', tekst: 'Valgte boliger' },
   { til: '/sammenlign', tekst: 'Sammenlign' },
 ]
 
@@ -14,7 +15,7 @@ const menyLenker = [
   { til: '/viktig', tekst: 'Hva er viktig for deg?' },
   { til: '/passer', tekst: 'Det som passer' },
   { til: '/modell', tekst: 'Modellen' },
-  { til: '/favoritter', tekst: 'Favoritter' },
+  { til: '/valgte', tekst: 'Valgte boliger' },
   { til: '/sammenlign', tekst: 'Sammenlign' },
   { til: '/meld-interesse', tekst: 'Meld interesse' },
 ]
@@ -56,13 +57,15 @@ export function Header() {
                 to={l.til}
                 end
                 className={({ isActive }) =>
-                  `inline-flex min-h-11 items-center rounded-xl px-3 font-semibold transition-colors hover:bg-sand ${
-                    isActive ? 'text-primary underline decoration-2 underline-offset-8' : 'text-ink'
+                  `relative inline-flex min-h-11 items-center rounded-xl px-3 font-semibold transition-colors hover:bg-sand ${
+                    isActive
+                      ? 'text-primary after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-primary'
+                      : 'text-ink'
                   }`
                 }
               >
                 {l.tekst}
-                {l.til === '/favoritter' && <Teller n={valgte.length} />}
+                {l.til === '/valgte' && <Teller n={valgte.length} />}
               </NavLink>
             ))}
           </nav>
@@ -105,7 +108,7 @@ export function Header() {
                           }
                         >
                           {l.tekst}
-                          {l.til === '/favoritter' && <Teller n={valgte.length} />}
+                          {l.til === '/valgte' && <Teller n={valgte.length} />}
                         </NavLink>
                       </li>
                     ))}

@@ -5,7 +5,6 @@ import { finnBolig, finnKriterium, type Bolig as BoligType } from '../data/bolig
 import { BackLink } from '../components/BackLink'
 import { Button } from '../components/Button'
 import { Chip } from '../components/Chip'
-import { HjerteKnapp } from '../components/HjerteKnapp'
 import { RoomView } from '../components/RoomView'
 import { Sammenligning } from '../components/Sammenligning'
 import { StatusDot } from '../components/StatusDot'
@@ -64,7 +63,6 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
               <StatusDot status={bolig.status} />
             </div>
           </div>
-          {!solgt && <HjerteKnapp id={bolig.id} className="border border-line" />}
         </div>
 
         <section className="mt-6" aria-label="Rom">

@@ -4,17 +4,17 @@ import { Button } from '../components/Button'
 import { PageTitle } from '../components/PageTitle'
 import { useApp } from '../state/context'
 
-export function Favoritter() {
+export function Valgte() {
   const { valgte } = useApp()
   const boliger = valgte.map((id) => finnBolig(id)!).filter(Boolean)
 
   return (
     <>
-      <PageTitle undertekst="Boligene du har valgt med hjertet">Favoritter ({boliger.length})</PageTitle>
+      <PageTitle undertekst="Boligene du har valgt">Valgte boliger ({boliger.length})</PageTitle>
       {boliger.length === 0 ? (
         <div className="mx-auto max-w-xl rounded-2xl bg-sand p-6 text-center">
-          <p className="text-lg font-bold">Ingen favoritter ennå</p>
-          <p className="mt-1 mb-5 text-muted">Trykk på hjertet på en bolig for å velge den.</p>
+          <p className="text-lg font-bold">Du har ikke valgt noen boliger ennå</p>
+          <p className="mt-1 mb-5 text-muted">Huk av boksen på en bolig for å velge den.</p>
           <Button to="/">Se alle boliger</Button>
         </div>
       ) : (

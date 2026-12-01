@@ -55,7 +55,7 @@ export function MeldInteresse() {
       {boliger.length === 0 ? (
         <div className="rounded-2xl bg-sand p-6 text-center">
           <p className="text-lg font-bold">Du har ikke valgt noen boliger ennå</p>
-          <p className="mt-1 mb-5 text-muted">Trykk på hjertet på en bolig for å velge den.</p>
+          <p className="mt-1 mb-5 text-muted">Huk av boksen på en bolig for å velge den.</p>
           <Button to="/">Se alle boliger</Button>
         </div>
       ) : (
