@@ -43,7 +43,6 @@ export interface AppState {
   reset: () => void
 
   visToast: (melding: string) => void
-  apneRingOss: () => void
 }
 
 export const AppContext = createContext<AppState | null>(null)

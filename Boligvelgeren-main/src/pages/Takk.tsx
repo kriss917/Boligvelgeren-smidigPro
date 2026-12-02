@@ -25,7 +25,7 @@ export function Takk() {
           <Phone size={22} aria-hidden />
         </span>
         <p className="text-lg">
-          <strong>Megler ringer deg</strong> innen to dager
+          <strong>Vi tar kontakt</strong> innen to dager
         </p>
       </div>
 
