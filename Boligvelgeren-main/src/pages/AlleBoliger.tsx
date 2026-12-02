@@ -6,7 +6,6 @@ import { BoligGrid, BoligKort } from '../components/BoligKort'
 import { Button } from '../components/Button'
 import { Chip, FilterChip } from '../components/Chip'
 import { PageTitle } from '../components/PageTitle'
-import { RingOss } from '../components/RingOss'
 import { ValgtBar } from '../components/ValgtBar'
 import { useApp, type Sortering } from '../state/context'
 
@@ -217,7 +216,6 @@ export function AlleBoliger() {
         </div>
       )}
 
-      <RingOss />
       <ValgtBar />
     </>
   )

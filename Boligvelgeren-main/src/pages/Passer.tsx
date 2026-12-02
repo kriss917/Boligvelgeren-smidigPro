@@ -5,7 +5,6 @@ import { BoligGrid, BoligKort } from '../components/BoligKort'
 import { Button } from '../components/Button'
 import { Tag } from '../components/Chip'
 import { PageTitle } from '../components/PageTitle'
-import { RingOss } from '../components/RingOss'
 import { ValgtBar } from '../components/ValgtBar'
 import { match } from '../lib/match'
 import { useApp } from '../state/context'
@@ -79,7 +78,6 @@ export function Passer() {
         </section>
       )}
 
-      <RingOss />
       <ValgtBar />
     </>
   )

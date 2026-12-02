@@ -2,7 +2,6 @@ import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { KriteriumId } from '../data/boliger'
 import { AppContext, type AppState, type Filter, type Innsending } from './context'
 import { Toast } from '../components/Toast'
-import { RingOssModal } from '../components/RingOssModal'
 
 const STANDARD_FILTER: Filter = {
   rom: [],
@@ -23,7 +22,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [filter, setFilterState] = useState<Filter>(STANDARD_FILTER)
   const [innsending, setInnsending] = useState<Innsending | null>(null)
   const [toast, setToast] = useState<string | null>(null)
-  const [ringOss, setRingOss] = useState(false)
   const toastTimer = useRef<number | undefined>(undefined)
 
   const visToast = useCallback((melding: string) => {
@@ -59,11 +57,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setValgte([])
         setFilterState(STANDARD_FILTER)
         setInnsending(null)
-        setRingOss(false)
       },
 
       visToast,
-      apneRingOss: () => setRingOss(true),
     }),
     [kriterier, valgte, filter, innsending, visToast],
   )
@@ -72,7 +68,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <AppContext.Provider value={verdi}>
       {children}
       <Toast melding={toast} />
-      {ringOss && <RingOssModal onLukk={() => setRingOss(false)} />}
     </AppContext.Provider>
   )
 }

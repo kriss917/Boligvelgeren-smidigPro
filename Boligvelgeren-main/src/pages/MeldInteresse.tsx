@@ -121,7 +121,7 @@ export function MeldInteresse() {
               <Button type="submit" full>
                 Meld interesse
               </Button>
-              <p className="mt-2 text-center text-muted">Megler tar kontakt innen 2 dager</p>
+              <p className="mt-2 text-center text-muted">Vi tar kontakt innen 2 dager</p>
             </div>
           </form>
         </>
