@@ -7,7 +7,6 @@ import { Button } from '../components/Button'
 import { Chip, FilterChip } from '../components/Chip'
 import { PageTitle } from '../components/PageTitle'
 import { PrisSlider } from '../components/PrisSlider'
-import { RingOss } from '../components/RingOss'
 import { ValgtBar } from '../components/ValgtBar'
 import { useApp, type Sortering } from '../state/context'
 
@@ -239,8 +238,6 @@ export function AlleBoliger() {
               <p className="mt-1 text-muted">Prøv å fjerne noen av filtrene.</p>
             </div>
         )}
-
-        <RingOss />
         <ValgtBar />
       </>
   )
