@@ -5,6 +5,7 @@ export type Sortering = 'pris-lav' | 'pris-hoy' | 'storst' | 'etasje'
 
 export interface Filter {
   rom: number[]
+  prisMin: number | null
   prisMaks: number | null
   sorter: Sortering
   bygg: Bygg[]

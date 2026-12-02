@@ -6,6 +6,7 @@ import { RingOssModal } from '../components/RingOssModal'
 
 const STANDARD_FILTER: Filter = {
   rom: [],
+  prisMin: null,
   prisMaks: null,
   sorter: 'pris-lav',
   bygg: [],

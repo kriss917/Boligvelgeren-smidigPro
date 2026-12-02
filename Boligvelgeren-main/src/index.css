@@ -96,3 +96,14 @@
 @utility animate-fade-in {
   animation: fade-in 160ms ease-out;
 }
+
+.range-thumb::-webkit-slider-thumb {
+  pointer-events: auto; appearance: none;
+  width: 28px; height: 28px; border-radius: 9999px;
+  background: var(--color-primary); border: 3px solid white; cursor: grab;
+}
+.range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 28px; height: 28px; border-radius: 9999px;
+  background: var(--color-primary); border: 3px solid white; cursor: grab;
+}
