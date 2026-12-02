@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import type { Bolig } from '../data/boliger'
-import { etasje, kr, kvm } from '../lib/format'
 import { match } from '../lib/match'
 import { useApp } from '../state/context'
 import { BuildingIcon } from './BuildingIcon'
@@ -8,7 +7,8 @@ import { Button } from './Button'
 import { Tag } from './Chip'
 import { VelgKnapp } from './VelgKnapp'
 import { StatusDot } from './StatusDot'
-
+import { BYGGEINFO } from '../data/boliger'
+import { etasje, kr, kvm, maned } from '../lib/format'
 interface Props {
   bolig: Bolig
   /** Vis hvilke kriterier som mangler (brukes under «Nesten») */
@@ -20,6 +20,7 @@ interface Props {
 export function BoligKort({ bolig, visMangler = false, handling }: Props) {
   const { kriterier } = useApp()
   const m = match(bolig, kriterier)
+  const info = BYGGEINFO[bolig.bygg]
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
@@ -41,6 +42,9 @@ export function BoligKort({ bolig, visMangler = false, handling }: Props) {
         </div>
         <p className="text-muted">
           {bolig.rom} rom · {kvm(bolig.kvm)} · {etasje(bolig.etasje)}
+        </p>
+        <p className="text-sm text-muted">
+          📍 {info.sted} · Innflytting {maned(info.innflytting)}
         </p>
         <p className="text-lg font-bold">{kr(bolig.pris)}</p>
         {visMangler && m.mangler.length > 0 && (

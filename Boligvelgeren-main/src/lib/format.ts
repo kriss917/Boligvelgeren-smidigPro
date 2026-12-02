@@ -19,3 +19,9 @@ export function liste(deler: string[]): string {
 }
 
 export const romTekst = (rom: number) => `${rom} rom`
+
+export function maned(iso: string): string {
+  const [y, m] = iso.split('-').map(Number)
+  const navn = new Date(y, m - 1, 1).toLocaleDateString('nb-NO', { month: 'long' })
+  return `${navn} ${y}`
+}
