@@ -34,9 +34,17 @@ export interface Bolig {
   romliste: Rom[]
 }
 
+export interface Byggeinfo {
+  /** Sted/adresse for prosjektet */
+  sted: string
+  /** Estimert innflytting, ISO-måned, f.eks. '2028-06' */
+  innflytting: string
+}
+
 export const BYGG: Bygg[] = ['A', 'B', 'C']
 export const ETASJER = [4, 3, 2, 1]
 export const KOLONNER = [1, 2]
+export const PROSJEKT_STED = 'Bjørvika, Oslo'
 
 /** Leilighetsnummer per bygg: A har 01–02, B har 04–05, C har 07–08 */
 const NR_START: Record<Bygg, number> = { A: 1, B: 4, C: 7 }
@@ -45,6 +53,12 @@ const SOL: Record<Retning, string> = {
   vest: 'Kveldssol',
   øst: 'Morgensol',
   sør: 'Sol hele dagen',
+}
+
+export const BYGGEINFO: Record<Bygg, Byggeinfo> = {
+  A: { sted: PROSJEKT_STED, innflytting: '2027-09' },
+  B: { sted: PROSJEKT_STED, innflytting: '2028-03' },
+  C: { sted: PROSJEKT_STED, innflytting: '2028-09' },
 }
 
 // [bygg, etasje, kolonne, rom, kvm, pris, retning, utsikt, balkong m², status]
