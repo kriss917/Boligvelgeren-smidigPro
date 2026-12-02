@@ -5,6 +5,7 @@ import { Toast } from '../components/Toast'
 
 const STANDARD_FILTER: Filter = {
   rom: [],
+  prisMin: null,
   prisMaks: null,
   sorter: 'pris-lav',
   bygg: [],
