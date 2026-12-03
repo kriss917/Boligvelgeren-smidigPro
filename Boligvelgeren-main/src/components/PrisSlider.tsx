@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 const MIN = 3_000_000
 const MAKS = 9_000_000
@@ -14,7 +14,11 @@ const fmt = (n: number) => n.toLocaleString('nb-NO')
 
 function Tallfelt({ label, verdi, onCommit }: { label: string; verdi: number; onCommit: (n: number) => void }) {
     const [tekst, setTekst] = useState(fmt(verdi))
-    useEffect(() => setTekst(fmt(verdi)), [verdi])
+    const [forrige, setForrige] = useState(verdi)
+    if (verdi !== forrige) {
+        setForrige(verdi)
+        setTekst(fmt(verdi))
+    }
 
     const commit = () => {
         const n = parseInt(tekst.replace(/\D/g, ''), 10)
