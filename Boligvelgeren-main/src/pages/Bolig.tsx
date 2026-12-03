@@ -1,15 +1,12 @@
-import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowUpToLine, Check, Fence, FileText, Mountain, Receipt, Sun, X, type LucideIcon } from 'lucide-react'
+import { ArrowUpToLine, Check, Fence, Mountain, Receipt, Sun, X, type LucideIcon } from 'lucide-react'
 import { finnBolig, finnKriterium, type Bolig as BoligType } from '../data/boliger'
 import { BackLink } from '../components/BackLink'
 import { Button } from '../components/Button'
-import { Chip } from '../components/Chip'
-import { RoomView } from '../components/RoomView'
 import { Sammenligning } from '../components/Sammenligning'
 import { StatusDot } from '../components/StatusDot'
 import { etasje, kr, kvm } from '../lib/format'
-import { useApp, IKKE_MED } from '../state/context'
+import { useApp } from '../state/context'
 
 export function Bolig() {
   const { id } = useParams()
@@ -30,10 +27,8 @@ export function Bolig() {
 }
 
 function BoligInnhold({ bolig }: { bolig: BoligType }) {
-  const { erValgt, toggleValgt, leggTilValgt, valgte, visToast, kriterier } = useApp()
+  const { erValgt, toggleValgt, leggTilValgt, valgte, kriterier } = useApp()
   const navigate = useNavigate()
-  const [romIndex, setRomIndex] = useState(0)
-  const rom = bolig.romliste[romIndex]
   const valgt = erValgt(bolig.id)
   const solgt = bolig.status === 'solgt'
 
@@ -66,21 +61,11 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
         </div>
 
         <section className="mt-6" aria-label="Rom">
-          <div role="tablist" aria-label="Velg rom" className="no-scrollbar -mx-4 mb-3 flex gap-2 overflow-x-auto px-4 pb-1">
-            {bolig.romliste.map((r, i) => (
-              <Chip key={r.navn} active={i === romIndex} onClick={() => setRomIndex(i)}>
-                {r.navn}
-              </Chip>
-            ))}
-          </div>
-          <RoomView rom={rom} />
-          <button
-            type="button"
-            onClick={() => visToast(IKKE_MED)}
-            className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-primary underline underline-offset-4"
-          >
-            <FileText size={18} aria-hidden /> Se plantegning (PDF)
-          </button>
+          <img
+            src={`/plantegninger/${bolig.id}.png`}
+            alt={`Plantegning for ${bolig.id}`}
+            className="w-full rounded-2xl border border-line bg-surface"
+          />
         </section>
 
         <section className="mt-6" aria-labelledby="nokkelinfo">
