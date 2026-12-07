@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    password: test
+  jpa:
+    show-sql: false
+  cloud:
+    consul:
+      enabled: false
+app:
+  google:
+    client-id: test-client-id
+  cors:
+    allowed-origins: http://localhost:5173
