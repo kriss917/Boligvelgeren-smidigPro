@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
-type Variant = 'primary' | 'secondary'
+type Variant = 'primary' | 'secondary' | 'liten' | 'cta'
 
 interface Felles {
   variant?: Variant
@@ -17,11 +17,14 @@ type Props =
   | (Felles & { to?: undefined } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className' | 'children'>)
 
 const base =
-  'inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-2xl px-6 py-3 text-base font-bold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-40'
+  'inline-flex min-h-11 w-full items-center justify-center gap-2 leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-40'
 
 const varianter: Record<Variant, string> = {
-  primary: 'bg-primary text-surface hover:bg-ink',
-  secondary: 'border-2 border-primary bg-transparent text-primary hover:bg-sand',
+  // Hvit tekst på #7075DD er bare AA for stor tekst, derfor text-xl og fet
+  primary: 'rounded-full bg-eier-purple px-8 py-4 text-xl font-bold text-white hover:bg-eier-purple-dark',
+  secondary: 'rounded-full bg-eier-lavender-tint px-6 py-3 text-base text-ink hover:bg-eier-lavender-light',
+  liten: 'rounded-full bg-eier-purple-dark px-5 py-2.5 font-semibold text-white',
+  cta: 'rounded-lg bg-eier-red px-5 py-4 text-lg font-bold text-white hover:bg-eier-red/90',
 }
 
 function buttonClasses(variant: Variant = 'primary', full = false, extra = '') {

@@ -13,7 +13,10 @@ const chipBase =
   'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors'
 
 function chipFarge(active: boolean) {
-  return active ? 'bg-primary text-surface' : 'bg-sand text-ink hover:bg-line'
+  // Aktiv bruker mørk lilla: 14 px hvit tekst på #7075DD gir bare 4,0:1
+  return active
+    ? 'bg-eier-purple-dark font-bold text-white'
+    : 'border border-eier-lavender-light bg-white text-ink hover:bg-eier-lavender-tint'
 }
 
 export function Chip({ active = false, onClick, children, icon, label }: ChipProps) {

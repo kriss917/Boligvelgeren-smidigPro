@@ -119,6 +119,7 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
               {valgt ? 'Valgt ✓' : 'Velg bolig'}
             </Button>
             <Button
+              variant="cta"
               onClick={() => {
                 leggTilValgt(bolig.id)
                 navigate('/meld-interesse')

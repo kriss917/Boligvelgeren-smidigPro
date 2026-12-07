@@ -118,7 +118,7 @@ export function MeldInteresse() {
             </InfoBox>
 
             <div>
-              <Button type="submit" full>
+              <Button type="submit" variant="cta" full>
                 Meld interesse
               </Button>
               <p className="mt-2 text-center text-muted">Vi tar kontakt innen 2 dager</p>

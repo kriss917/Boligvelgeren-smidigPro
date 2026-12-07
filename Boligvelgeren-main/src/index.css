@@ -6,26 +6,36 @@
  */
 @theme {
   --color-*: initial;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-bg: #f7f5f0;
-  --color-sand: #ebe8e0;
+  /* Eier-farger fra designmanualen */
+  --color-eier-orange: #f13a15;
+  --color-eier-red: #b01200;
+  --color-eier-coral: #f65635;
+  --color-eier-salmon: #fc9783;
+  --color-eier-peach: #ffe9e2;
+  --color-eier-peach-light: #fff3f1;
+  --color-eier-purple: #7075dd;
+  --color-eier-purple-dark: #5041a1;
+  --color-eier-lavender: #b0aeff;
+  --color-eier-lavender-light: #cbc9fe;
+  --color-eier-lavender-tint: #eff0ff;
+  --color-white: #ffffff;
+
+  /* Navnene koden allerede bruker, med nye Eier-verdier */
+  --color-bg: #ffffff;
   --color-surface: #ffffff;
-  --color-primary: #2b4c35;
-  --color-ink: #1d3421;
-  --color-muted: #5f6b62;
-  --color-line: #dbd8d0;
-  --color-mint: #e0efd2;
-  --color-accent: #8bb966;
-  --color-sky: #e0eff4;
-
-  /* Unntak: feilmeldinger og «solgt» */
-  /*gammel: 
-  --color-danger: #a8463c;
-  --color-sold: #c9c7c2;
-  */
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
-
-  /* Statusfarger for boliger */
+  --color-sand: #eff0ff;
+  --color-primary: #5041a1;
+  --color-ink: #1a1a1a;
+  --color-ink-secondary: #444444;
+  --color-muted: #666666;
+  --color-line: #cbc9fe;
+  --color-mint: #ffe9e2;
+  --color-accent: #7075dd;
+  --color-sky: #eff0ff;
+  --color-danger: #b01200;
+  --color-sold: #909194;
 
   --color-status-ledig: #1e7b4f;
   --color-status-ledig-bg: #e6f4ec;
@@ -49,7 +59,7 @@
     @apply text-ink;
   }
   :focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--color-eier-purple-dark);
     outline-offset: 2px;
   }
   button:not(:disabled),
@@ -59,7 +69,7 @@
 }
 
 @utility hatch {
-  background-color: #eceae6;
+  background-color: #f5f5f5;
   background-image: repeating-linear-gradient(
     -45deg,
     var(--color-sold) 0 2px,

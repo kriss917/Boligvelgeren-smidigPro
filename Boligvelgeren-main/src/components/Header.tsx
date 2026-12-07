@@ -23,7 +23,7 @@ const menyLenker = [
 function Teller({ n }: { n: number }) {
   if (n === 0) return null
   return (
-    <span className="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-bold text-surface">
+    <span className="ml-1.5 inline-flex min-w-6 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold text-eier-orange">
       {n}
     </span>
   )
@@ -42,10 +42,10 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex min-h-11 items-center gap-2 text-lg font-extrabold text-ink">
-          <House size={24} className="text-primary" aria-hidden />
+    <header className="sticky top-0 z-40 bg-eier-orange">
+      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-4 md:h-21">
+        <Link to="/" className="flex min-h-11 items-center gap-2 text-lg font-extrabold text-white focus-visible:outline-white">
+          <House size={24} className="text-white" aria-hidden />
           Boligvelgeren
         </Link>
 
@@ -57,10 +57,8 @@ export function Header() {
                 to={l.til}
                 end
                 className={({ isActive }) =>
-                  `relative inline-flex min-h-11 items-center rounded-xl px-3 font-semibold transition-colors hover:bg-sand ${
-                    isActive
-                      ? 'text-primary after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-primary'
-                      : 'text-ink'
+                  `relative inline-flex min-h-11 items-center rounded-xl px-3 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-white ${
+                    isActive ? 'after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:rounded-full after:bg-white' : ''
                   }`
                 }
               >
@@ -76,11 +74,11 @@ export function Header() {
               aria-expanded={apen}
               aria-label={apen ? 'Lukk meny' : 'Åpne meny'}
               onClick={() => setApen((a) => !a)}
-              className="relative flex size-11 items-center justify-center rounded-xl text-ink hover:bg-sand"
+              className="relative flex size-11 items-center justify-center rounded-xl text-white hover:bg-white/10 focus-visible:outline-white"
             >
               {apen ? <X size={26} aria-hidden /> : <Menu size={26} aria-hidden />}
               {!apen && valgte.length > 0 && (
-                <span className="absolute top-1 right-1 size-2.5 rounded-full bg-accent md:hidden" aria-hidden />
+                <span className="absolute top-1 right-1 size-2.5 rounded-full bg-white md:hidden" aria-hidden />
               )}
             </button>
 
@@ -90,7 +88,7 @@ export function Header() {
                   type="button"
                   aria-label="Lukk meny"
                   tabIndex={-1}
-                  className="fixed inset-0 top-16 cursor-default bg-ink/20"
+                  className="fixed inset-0 top-16 cursor-default md:top-21 bg-ink/20"
                   onClick={() => setApen(false)}
                 />
                 <div className="animate-fade-in absolute right-0 top-13 w-72 overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-lg">
