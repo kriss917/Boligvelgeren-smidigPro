@@ -83,7 +83,7 @@ export function AlleBoliger() {
 
         <div className="rounded-2xl bg-mint p-5">
           <p className="mb-3 font-semibold">Usikker på hvor du skal begynne? Fortell oss hva du ser etter.</p>
-          <Button to="/viktig" icon={<ListChecks size={22} aria-hidden />} className="text-lg">
+          <Button to="/viktig" icon={<ListChecks size={22} aria-hidden />}>
             Hva er viktig for deg?
           </Button>
         </div>
@@ -173,7 +173,7 @@ export function AlleBoliger() {
                   </Chip>
                 </FilterGruppe>
 
-                <Button onClick={() => setPanel(null)}>Vis {liste.length} boliger</Button>
+                <Button variant="liten" onClick={() => setPanel(null)}>Vis {liste.length} boliger</Button>
               </div>
           )}
           {panel === 'pris' && (
@@ -197,7 +197,7 @@ export function AlleBoliger() {
                       </Chip>
                   ))}
                 </div>
-                <Button onClick={() => setPanel(null)}>Vis {liste.length} boliger</Button>
+                <Button variant="liten" onClick={() => setPanel(null)}>Vis {liste.length} boliger</Button>
               </div>
           )}
           {panel === 'sorter' && (

@@ -137,7 +137,7 @@ function Rute({ bolig, side, aktiv, valgt, passer, onClick }: RuteProps) {
     : valgt
       ? 'bg-primary text-surface'
       : passer
-        ? 'bg-sky text-ink border-2 border-sky'
+        ? 'bg-eier-lavender text-ink border-2 border-eier-lavender'
         : 'bg-surface text-muted border-2 border-line'
   const tilstand = solgt ? 'solgt' : valgt ? 'valgt' : passer ? 'passer' : 'passer ikke'
   const harSol = bolig.retning === side || bolig.retning === 'sør'
@@ -163,7 +163,7 @@ function Rute({ bolig, side, aktiv, valgt, passer, onClick }: RuteProps) {
 
 function Forklaring() {
   const items = [
-    { cls: 'bg-sky border-2 border-sky', tekst: 'Passer' },
+    { cls: 'bg-eier-lavender border-2 border-eier-lavender', tekst: 'Passer' },
     { cls: 'bg-primary text-surface', tekst: 'Valgt', ikon: true },
     { cls: 'hatch', tekst: 'Solgt' },
     { cls: 'bg-surface border-2 border-line', tekst: 'Passer ikke' },
@@ -202,7 +202,7 @@ function InfoKort({ bolig, onLukk }: { bolig: Bolig; onLukk: () => void }) {
       />
       <aside
         aria-label={`Detaljer for ${bolig.id}`}
-        className="animate-slide-up fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgb(29_52_33/0.12)] md:sticky md:top-24 md:animate-none md:rounded-2xl md:border md:border-line md:shadow-none"
+        className="animate-slide-up fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-surface p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-8px_30px_rgb(0_0_0/0.12)] md:sticky md:top-24 md:animate-none md:rounded-2xl md:border md:border-line md:shadow-none"
       >
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line md:hidden" aria-hidden />
         <div className="flex items-start justify-between gap-2">

@@ -23,8 +23,8 @@ export function BoligKort({ bolig, visMangler = false, handling }: Props) {
   const info = BYGGEINFO[bolig.bygg]
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-      <div className="relative flex h-36 items-center justify-center bg-sky">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-eier-lavender-tint bg-white transition hover:border-eier-lavender-light hover:shadow-[0_4px_16px_rgba(0,0,0,.08)]">
+      <div className="relative flex h-36 items-center justify-center bg-eier-lavender-tint">
         <BuildingIcon etasje={bolig.etasje} kolonne={bolig.kolonne} className="h-28" />
         {m.totalt > 0 && (
           <span className="absolute left-3 top-3">
@@ -35,24 +35,24 @@ export function BoligKort({ bolig, visMangler = false, handling }: Props) {
         )}
         <VelgKnapp id={bolig.id} className="absolute right-3 top-3" />
       </div>
-      <div className="flex flex-1 flex-col gap-1 p-4">
+      <div className="flex flex-1 flex-col gap-1 p-6">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xl font-extrabold">{bolig.id}</h3>
+          <h3 className="text-lg font-bold">{bolig.id}</h3>
           <StatusDot status={bolig.status} />
         </div>
-        <p className="text-muted">
+        <p className="text-sm text-ink-secondary">
           {bolig.rom} rom · {kvm(bolig.kvm)} · {etasje(bolig.etasje)}
         </p>
-        <p className="text-sm text-muted">
+        <p className="text-sm text-ink-secondary">
           📍 {info.sted} · Innflytting {maned(info.innflytting)}
         </p>
-        <p className="text-lg font-bold">{kr(bolig.pris)}</p>
+        <p className="text-xl font-bold">{kr(bolig.pris)}</p>
         {visMangler && m.mangler.length > 0 && (
-          <p className="text-sm text-muted">Mangler: {m.mangler.map((k) => k.navn.toLowerCase()).join(', ')}</p>
+          <p className="text-sm text-ink-secondary">Mangler: {m.mangler.map((k) => k.navn.toLowerCase()).join(', ')}</p>
         )}
         <div className="mt-auto pt-3">
           {handling ?? (
-            <Button to={`/bolig/${bolig.id}`} variant="secondary" full>
+            <Button to={`/bolig/${bolig.id}`} variant="liten" full>
               Se bolig
             </Button>
           )}
