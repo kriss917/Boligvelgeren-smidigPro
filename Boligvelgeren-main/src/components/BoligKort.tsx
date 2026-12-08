@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { MapPin, CalendarCheck } from 'lucide-react'
 import type { Bolig } from '../data/boliger'
 import { match } from '../lib/match'
 import { useApp } from '../state/context'
@@ -43,8 +44,13 @@ export function BoligKort({ bolig, visMangler = false, handling }: Props) {
         <p className="text-sm text-ink-secondary">
           {bolig.rom} rom · {kvm(bolig.kvm)} · {etasje(bolig.etasje)}
         </p>
-        <p className="text-sm text-ink-secondary">
-          📍 {info.sted} · Innflytting {maned(info.innflytting)}
+        <p className="flex items-center gap-1 text-sm text-ink-secondary">
+          <MapPin size={14} aria-hidden className="shrink-0" />
+          {info.sted}
+        </p>
+        <p className="flex items-center gap-1 text-sm text-ink-secondary">
+          <CalendarCheck size={14} aria-hidden className="shrink-0" />
+          Innflytting: {maned(info.innflytting)}
         </p>
         <p className="text-xl font-bold">{kr(bolig.pris)}</p>
         {visMangler && m.mangler.length > 0 && (
