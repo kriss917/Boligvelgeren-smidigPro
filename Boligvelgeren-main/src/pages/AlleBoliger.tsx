@@ -90,7 +90,7 @@ export function AlleBoliger() {
 
         {/* Filter: chips øverst, og et panel som åpnes under når man trykker på en FilterChip */}
         <section aria-label="Filter" className="mt-8">
-          <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1">
+          <div className="no-scrollbar -mx-4 flex items-center gap-2 overflow-x-auto px-4 py-1">
             <span className="shrink-0 pr-1 font-semibold text-muted">Rom</span>
             {[1, 2, 3, 4].map((n) => (
                 <Chip key={n} active={filter.rom.includes(n)} onClick={() => toggleRom(n)} label={`${n === 4 ? '4 eller flere' : n} rom`}>
