@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { House, Menu, RotateCcw, X } from "lucide-react";
 import { useApp } from "../state/context";
 
+
 // Det som ligger i headern, altså ikke i hamburgermenyen.
 const desktopLenker = [
   /*mer intuetivt å trykke på icon Boligvelgeren logo*/
