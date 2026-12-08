@@ -81,7 +81,7 @@ export function AlleBoliger() {
       <>
         <PageTitle undertekst={`${ledigeBoliger.length} boliger – ingen innlogging nødvendig`}>Boliger til salgs</PageTitle>
 
-        <div className="rounded-2xl bg-mint p-5">
+        <div className="rounded-3xl bg-mint p-4 ">
           <p className="mb-3 font-semibold">Usikker på hvor du skal begynne? Fortell oss hva du ser etter.</p>
           <Button to="/viktig" icon={<ListChecks size={22} aria-hidden />}>
             Hva er viktig for deg?
