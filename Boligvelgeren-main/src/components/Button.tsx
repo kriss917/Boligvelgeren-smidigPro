@@ -21,7 +21,7 @@ const base =
 
 const varianter: Record<Variant, string> = {
   // Hvit tekst på #7075DD er bare AA for stor tekst, derfor text-xl og fet
-  primary: 'rounded-full bg-eier-purple px-8 py-4 text-xl font-bold text-white hover:bg-eier-purple-dark',
+  primary: 'rounded-lg bg-eier-purple-dark px-6 py-3 text-lg font-bold text-white hover:bg-eier-purple-dark/90',
   secondary: 'rounded-full bg-eier-lavender-tint px-6 py-3 text-base text-ink hover:bg-eier-lavender-light',
   liten: 'rounded-full bg-eier-purple-dark px-5 py-2.5 font-semibold text-white',
   cta: 'rounded-lg bg-eier-red px-5 py-4 text-lg font-bold text-white hover:bg-eier-red/90',
