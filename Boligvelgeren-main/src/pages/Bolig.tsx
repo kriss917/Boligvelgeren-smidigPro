@@ -115,8 +115,13 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
           <p className="mt-8 rounded-2xl bg-sand p-4 font-semibold">Denne boligen er solgt.</p>
         ) : (
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button variant="secondary" onClick={() => toggleValgt(bolig.id)} aria-pressed={valgt}>
-              {valgt ? 'Valgt ✓' : 'Velg bolig'}
+            <Button
+              variant="secondary"
+              onClick={() => toggleValgt(bolig.id)}
+              aria-pressed={valgt}
+              icon={valgt ? <X size={18} aria-hidden /> : <Check size={18} aria-hidden />}
+            >
+              {valgt ? 'Fjern bolig' : 'Velg bolig'}
             </Button>
             <Button
               variant="cta"
