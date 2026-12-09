@@ -46,6 +46,12 @@ export const authApi = {
             body: { email, password },
         }),
 
+           register: (name: string, email: string, password: string) =>
+        request<unknown>("/auth/register", {
+            method: "POST",
+            body: { name, email, password },
+        }),
+
     google: (idToken: string) =>
         request<TokenResponse>("/auth/google", {
             method: "POST",
