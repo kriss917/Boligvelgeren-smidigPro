@@ -13,6 +13,7 @@ import { Valgte } from './pages/Valgte'
 import { IkkeFunnet } from './pages/IkkeFunnet'
 import LoginPage from "./features/auth/LoginPage";
 import ProfilePage from "./features/auth/ProfilePage";
+import RegisterPage from "./features/auth/RegisterPage";
 
 export default function App() {
   return (
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="favoritter" element={<Navigate to="/valgte" replace />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/profil" element={<ProfilePage />} />
+            <Route path="/registrer" element={<RegisterPage />} />
             <Route path="*" element={<IkkeFunnet />} />
           </Route>
         </Routes>
