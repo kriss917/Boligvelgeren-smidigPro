@@ -11,6 +11,8 @@ import { Takk } from './pages/Takk'
 import { SammenlignSide } from './pages/SammenlignSide'
 import { Valgte } from './pages/Valgte'
 import { IkkeFunnet } from './pages/IkkeFunnet'
+import LoginPage from "./features/auth/LoginPage";
+import ProfilePage from "./features/auth/ProfilePage";
 
 export default function App() {
   return (
@@ -28,6 +30,8 @@ export default function App() {
             <Route path="sammenlign" element={<SammenlignSide />} />
             <Route path="valgte" element={<Valgte />} />
             <Route path="favoritter" element={<Navigate to="/valgte" replace />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/profil" element={<ProfilePage />} />
             <Route path="*" element={<IkkeFunnet />} />
           </Route>
         </Routes>
