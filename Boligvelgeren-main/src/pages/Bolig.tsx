@@ -1,16 +1,29 @@
-import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowUpToLine, Check, Fence, Mountain, Receipt, Sun, X, type LucideIcon } from 'lucide-react'
-import { finnBolig, finnKriterium, type Bolig as BoligType } from '../data/boliger'
-import { BackLink } from '../components/BackLink'
-import { Button } from '../components/Button'
-import { Sammenligning } from '../components/Sammenligning'
-import { StatusDot } from '../components/StatusDot'
-import { etasje, kr, kvm } from '../lib/format'
-import { useApp } from '../state/context'
+import { useNavigate, useParams } from "react-router-dom";
+import {
+  ArrowUpToLine,
+  Check,
+  Fence,
+  Mountain,
+  Receipt,
+  Sun,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import {
+  finnBolig,
+  finnKriterium,
+  type Bolig as BoligType,
+} from "../data/boliger";
+import { BackLink } from "../components/BackLink";
+import { Button } from "../components/Button";
+import { Sammenligning } from "../components/Sammenligning";
+import { StatusDot } from "../components/StatusDot";
+import { etasje, kr, kvm } from "../lib/format";
+import { useApp } from "../state/context";
 
 export function Bolig() {
-  const { id } = useParams()
-  const bolig = finnBolig(id)
+  const { id } = useParams();
+  const bolig = finnBolig(id);
 
   if (!bolig) {
     return (
@@ -20,27 +33,39 @@ export function Bolig() {
         <p className="mt-2 mb-6 text-muted">Boligen «{id}» finnes ikke.</p>
         <Button to="/">Se alle boliger</Button>
       </div>
-    )
+    );
   }
   // key: nullstill romfane når man bytter bolig
-  return <BoligInnhold key={bolig.id} bolig={bolig} />
+  return <BoligInnhold key={bolig.id} bolig={bolig} />;
 }
 
 function BoligInnhold({ bolig }: { bolig: BoligType }) {
-  const { erValgt, toggleValgt, leggTilValgt, valgte, kriterier } = useApp()
-  const navigate = useNavigate()
-  const valgt = erValgt(bolig.id)
-  const solgt = bolig.status === 'solgt'
+  const { erValgt, toggleValgt, leggTilValgt, valgte, kriterier } = useApp();
+  const navigate = useNavigate();
+  const valgt = erValgt(bolig.id);
+  const solgt = bolig.status === "solgt";
 
   const nokkelinfo: { ikon: LucideIcon; navn: string; verdi: string }[] = [
-    { ikon: Sun, navn: 'Sol', verdi: `${bolig.sol} (mot ${bolig.retning})` },
-    { ikon: Mountain, navn: 'Utsikt', verdi: bolig.utsikt ?? 'Ingen spesiell utsikt' },
-    { ikon: Fence, navn: 'Balkong', verdi: bolig.balkong ? kvm(bolig.balkong) : 'Nei' },
-    { ikon: ArrowUpToLine, navn: 'Etasje', verdi: `${bolig.etasje}. av 4` },
-    { ikon: Receipt, navn: 'Fellesutgifter', verdi: `${kr(bolig.fellesutgifter)}/mnd` },
-  ]
+    { ikon: Sun, navn: "Sol", verdi: `${bolig.sol} (mot ${bolig.retning})` },
+    {
+      ikon: Mountain,
+      navn: "Utsikt",
+      verdi: bolig.utsikt ?? "Ingen spesiell utsikt",
+    },
+    {
+      ikon: Fence,
+      navn: "Balkong",
+      verdi: bolig.balkong ? kvm(bolig.balkong) : "Nei",
+    },
+    { ikon: ArrowUpToLine, navn: "Etasje", verdi: `${bolig.etasje}. av 4` },
+    {
+      ikon: Receipt,
+      navn: "Fellesutgifter",
+      verdi: `${kr(bolig.fellesutgifter)}/mnd`,
+    },
+  ];
 
-  const valgteBoliger = valgte.map((v) => finnBolig(v)!).filter(Boolean)
+  const valgteBoliger = valgte.map((v) => finnBolig(v)!).filter(Boolean);
 
   return (
     <div className="lg:grid lg:grid-cols-[1fr_340px] lg:items-start lg:gap-8">
@@ -49,7 +74,9 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
 
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-5xl font-extrabold tracking-tight">{bolig.id}</h1>
+            <h1 className="text-5xl font-extrabold tracking-tight">
+              {bolig.id}
+            </h1>
             <p className="mt-1 text-lg text-muted">
               {bolig.rom} rom · {kvm(bolig.kvm)} · {etasje(bolig.etasje)}
             </p>
@@ -74,7 +101,10 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
           </h2>
           <dl className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
             {nokkelinfo.map(({ ikon: Ikon, navn, verdi }) => (
-              <div key={navn} className="flex items-center gap-3 bg-surface p-4">
+              <div
+                key={navn}
+                className="flex items-center gap-3 bg-surface p-4"
+              >
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sand text-primary">
                   <Ikon size={20} aria-hidden />
                 </span>
@@ -84,6 +114,9 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
                 </div>
               </div>
             ))}
+            {nokkelinfo.length % 2 === 1 && (
+              <div className="hidden bg-surface sm:block" aria-hidden />
+            )}
           </dl>
         </section>
 
@@ -94,40 +127,49 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
             </h2>
             <ul className="flex flex-wrap gap-2">
               {kriterier.map((kid) => {
-                const k = finnKriterium(kid)
-                const ok = k.oppfylt(bolig)
+                const k = finnKriterium(kid);
+                const ok = k.oppfylt(bolig);
                 return (
                   <li
                     key={kid}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold ${ok ? 'bg-mint text-primary' : 'bg-sand text-muted'}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold ${
+                      ok ? "bg-mint text-primary" : "bg-sand text-muted"
+                    }`}
                   >
-                    {ok ? <Check size={16} strokeWidth={3} aria-hidden /> : <X size={16} aria-hidden />}
+                    {ok ? (
+                      <Check size={16} strokeWidth={3} aria-hidden />
+                    ) : (
+                      <X size={16} aria-hidden />
+                    )}
                     {k.navn}
-                    <span className="sr-only">{ok ? '(oppfylt)' : '(ikke oppfylt)'}</span>
+                    <span className="sr-only">
+                      {ok ? "(oppfylt)" : "(ikke oppfylt)"}
+                    </span>
                   </li>
-                )
+                );
               })}
             </ul>
           </section>
         )}
 
         {solgt ? (
-          <p className="mt-8 rounded-2xl bg-sand p-4 font-semibold">Denne boligen er solgt.</p>
+          <p className="mt-8 rounded-2xl bg-sand p-4 font-semibold">
+            Denne boligen er solgt.
+          </p>
         ) : (
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button
               variant="secondary"
               onClick={() => toggleValgt(bolig.id)}
               aria-pressed={valgt}
-              icon={valgt ? <X size={18} aria-hidden /> : <Check size={18} aria-hidden />}
             >
-              {valgt ? 'Fjern bolig' : 'Velg bolig'}
+              {valgt ? "Valgt ✓" : "Velg bolig"}
             </Button>
             <Button
               variant="cta"
               onClick={() => {
-                leggTilValgt(bolig.id)
-                navigate('/meld-interesse')
+                leggTilValgt(bolig.id);
+                navigate("/meld-interesse");
               }}
             >
               Meld interesse
@@ -136,7 +178,10 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
         )}
       </div>
 
-      <aside className="mt-10 hidden lg:sticky lg:top-24 lg:mt-12 lg:block" aria-labelledby="sammenlign-panel">
+      <aside
+        className="mt-10 hidden lg:sticky lg:top-24 lg:mt-12 lg:block"
+        aria-labelledby="sammenlign-panel"
+      >
         <h2 id="sammenlign-panel" className="mb-3 text-xl font-extrabold">
           Dine valgte boliger ({valgteBoliger.length})
         </h2>
@@ -151,10 +196,10 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
           <p className="rounded-2xl border-2 border-dashed border-line p-5 text-muted">
             {valgteBoliger.length === 1
               ? `Du har valgt ${valgteBoliger[0].id}. Velg én bolig til for å sammenligne.`
-              : 'Velg minst to boliger for å sammenligne dem her.'}
+              : "Velg minst to boliger for å sammenligne dem her."}
           </p>
         )}
       </aside>
     </div>
-  )
+  );
 }
