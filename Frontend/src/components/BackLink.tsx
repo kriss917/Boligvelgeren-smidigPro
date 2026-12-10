@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom'
 
 const cls =
-  'inline-flex min-h-11 items-center gap-1 text-base font-semibold text-primary underline underline-offset-4 hover:text-ink'
+  'inline-flex min-h-11 items-center text-[20px] font-bold text-primary underline underline-offset-4 hover:text-ink'
 
 /** «‹ Tilbake». Uten `to` går den ett steg tilbake i historikken. */
 export function BackLink({ to, children = 'Tilbake' }: { to?: string; children?: string }) {
@@ -9,7 +9,7 @@ export function BackLink({ to, children = 'Tilbake' }: { to?: string; children?:
   if (to) {
     return (
       <Link to={to} className={cls}>
-        <span aria-hidden>‹</span> {children}
+        <span aria-hidden>‹</span>{children}
       </Link>
     )
   }
