@@ -162,8 +162,9 @@ function BoligInnhold({ bolig }: { bolig: BoligType }) {
               variant="secondary"
               onClick={() => toggleValgt(bolig.id)}
               aria-pressed={valgt}
+              icon={valgt ? <X size={18} aria-hidden /> : <Check size={18} aria-hidden />}
             >
-              {valgt ? "Valgt ✓" : "Velg bolig"}
+              {valgt ? 'Fjern bolig' : 'Velg bolig'}
             </Button>
             <Button
               variant="cta"
