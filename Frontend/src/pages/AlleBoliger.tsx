@@ -9,6 +9,7 @@ import { PageTitle } from '../components/PageTitle'
 import { PrisSlider } from '../components/PrisSlider'
 import { ValgtBar } from '../components/ValgtBar'
 import { useApp, type Sortering } from '../state/context'
+import {Link} from "react-router-dom";
 
 const PRISVALG = [4_000_000, 5_000_000, 6_000_000, 7_000_000]
 const SORTERING: { id: Sortering; tekst: string }[] = [
@@ -229,7 +230,9 @@ export function AlleBoliger() {
         {liste.length > 0 ? (
             <BoligGrid>
               {liste.map((b) => (
+                  <Link to={`/bolig/${b.id}`} >
                   <BoligKort key={b.id} bolig={b} />
+                  </Link>
               ))}
             </BoligGrid>
         ) : (
