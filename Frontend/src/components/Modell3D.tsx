@@ -13,6 +13,7 @@ import {
   ContactShadows,
   Environment,
   Html,
+  Lightformer,
   useGLTF,
 } from "@react-three/drei";
 import { Maximize2, RotateCw, Sun } from "lucide-react";
@@ -333,10 +334,29 @@ function Scene({
         shadow-camera-bottom={-70}
         shadow-camera-far={300}
       />
+      {/* Lokalt omgivelseslys – preset="city" henter en HDR-fil fra nettet og krasjer siden hvis den feiler */}
       <Environment
-        preset="city"
+        resolution={128}
         environmentIntensity={0.25 + 0.75 * sol.styrke}
-      />
+      >
+        <color attach="background" args={["#8f98a3"]} />
+        <Lightformer
+          form="rect"
+          intensity={2}
+          color="#ffffff"
+          position={[0, 8, 0]}
+          scale={[12, 12, 1]}
+          target={[0, 0, 0]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={1}
+          color="#dfe9f5"
+          position={[-8, 2, 4]}
+          scale={[8, 4, 1]}
+          target={[0, 0, 0]}
+        />
+      </Environment>
 
       <primitive
         object={scene}
