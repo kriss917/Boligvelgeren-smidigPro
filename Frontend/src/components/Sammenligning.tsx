@@ -75,7 +75,7 @@ export function Sammenligning({ boliger, kompakt = false }: { boliger: Bolig[]; 
                   return (
                     <td
                       key={b.id}
-                      className={`${celle} border-t border-line font-semibold ${erBest ? 'bg-mint text-primary' : 'text-ink'}`}
+                      className={`${celle} border-t border-line font-semibold ${erBest ? 'bg-status-ledig-bg text-status-ledig' : 'text-ink'}`}
                     >
                       {rad.vis(b)}
                       {erBest && <span className="sr-only"> (best)</span>}
