@@ -13,9 +13,7 @@ docker compose up -d --build
 ```
  - Frontend:
 ```bash
-cd Frontend
-npm install
-npm run dev
+npm --prefix Frontend install ; npm --prefix Frontend run dev
 ```
 
 
