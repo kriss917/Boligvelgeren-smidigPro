@@ -1,5 +1,6 @@
 # user-service
 
+This was created for a previous exam, but was modified to work as part of this project given that the focus here was the planing and not the coding.
 Auth and user service for LifeOS. It registers users, logs them in (email/password or Google), issues JWT access tokens and rotating refresh tokens, and serves the user's profile.
 
 - Port: `8080` (inside Docker)
@@ -161,4 +162,3 @@ Logs go to stdout as JSON in ECS format. This is set for all services in the sha
 
 Never logged: passwords, tokens, email addresses, request bodies. Users are identified by `userId`.
 
-Default level is INFO. To see DEBUG lines, set `logging.level.no.kristiania.lifeos=DEBUG`.
