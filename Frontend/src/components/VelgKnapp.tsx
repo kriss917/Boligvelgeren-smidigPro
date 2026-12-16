@@ -11,7 +11,9 @@ export function VelgKnapp({ id, className = '' }: { id: string; className?: stri
       type="button"
       aria-pressed={valgt}
       aria-label={valgt ? `Fjern ${id} fra valgte` : `Velg ${id}`}
-      onClick={() => {
+      onClick={(e) => {
+          e.preventDefault()
+          e.stopPropagation()
         toggleValgt(id)
         visToast(valgt ? `${id} er fjernet` : `${id} er valgt (${valgte.length + 1} valgt)`)
       }}
